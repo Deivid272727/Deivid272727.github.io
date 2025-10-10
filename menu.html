@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ENCABEZADO</title>
+    <style>
+        :root {
+            --bg: #000;
+            --fg: #fff;
+            --muted: rgba(255, 255, 255, .7);
+            --line: rgba(255, 255, 255, .12)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            margin: 0;
+            background: #000;
+            color: #fff;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Helvetica, Arial, sans-serif
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            background: #000;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav-wrap {
+            width: 100%
+        }
+
+        .nav {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .logo-mark {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            display: grid;
+            place-items: center
+        }
+
+        .logo-mark span {
+            font-weight: 800;
+            color: #000;
+            background: #fff;
+            border-radius: 6px;
+            padding: 2px 6px;
+            font-size: 12px;
+            letter-spacing: .08em
+        }
+
+        .logo-text {
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase
+        }
+
+        .links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px
+        }
+
+        .links>li {
+            list-style: none;
+            position: relative
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            line-height: 1;
+            transition: background .2s ease
+        }
+
+        .btn svg {
+            flex: 0 0 auto
+        }
+
+        .btn:hover {
+            background: #0b0b0b
+        }
+
+        .underline {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 8px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .25s ease
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px
+        }
+
+        .links>li:hover .underline {
+            transform: scaleX(1)
+        }
+
+        .more {
+            position: relative
+        }
+
+        .drop {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            min-width: 240px;
+            background: #000;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .65);
+            display: none;
+            overflow: hidden
+        }
+
+        .drop a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px
+        }
+
+        .drop a:hover {
+            background: #0b0b0b
+        }
+
+        .sep {
+            height: 1px;
+            background: var(--line);
+            margin: 0
+        }
+
+        .user {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border: 1px solid var(--line);
+            border-radius: 999px
+        }
+
+        .av {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #fff;
+            color: #000;
+            font-weight: 800
+        }
+
+        .uname {
+            font-size: 14px;
+            color: var(--muted)
+        }
+
+        .kit {
+            display: none
+        }
+
+        .hb {
+            display: none
+        }
+
+        @media (max-width:1100px) {
+            .links {
+                gap: 0
+            }
+        }
+
+        @media (max-width:930px) {
+            .links {
+                display: none
+            }
+
+            .hb {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 10px 12px;
+                border: 1px solid var(--line);
+                border-radius: 12px
+            }
+
+            .kit {
+                display: block;
+                width: 100%;
+                border-top: 1px solid var(--line);
+                background: #000
+            }
+
+            .kit a,
+            .kit button {
+                width: 100%;
+                text-align: left
+            }
+
+            .kit .row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 14px 16px;
+                border-bottom: 1px solid var(--line)
+            }
+
+            .kit .row:last-child {
+                border-bottom: 0
+            }
+
+            .kit .sub {
+                display: none;
+                border-top: 1px solid var(--line)
+            }
+
+            .kit .sub a {
+                padding: 14px 16px;
+                border-bottom: 1px solid var(--line)
+            }
+
+            .kit .sub a:last-child {
+                border-bottom: 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="nav-wrap">
+            <div class="nav" role="navigation" aria-label="Barra principal">
+                <a href="#" class="logo" aria-label="Inicio">
+                    <div class="logo-mark"><span>TM</span></div>
+                    <div class="logo-text">MARCA</div>
+                </a>
+
+                <ul class="links" role="menubar" aria-label="Menú">
+                    <li role="none">
+                        <a href="#" class="btn" role="menuitem" aria-label="Principal">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"
+                                    stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <span>Principal</span>
+                        </a>
+                        <i class="underline"></i>
+                    </li>
+                    <li role="none">
+                        <a href="#" class="btn" role="menuitem" aria-label="Servicios">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 2v4M6 4l2 3M18 4l-2 3M4 13h16M6 22l2-6h8l2 6" stroke="#fff"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <span>Servicios</span>
+                        </a>
+                        <i class="underline"></i>
+                    </li>
+                    <li role="none">
+                        <a href="#" class="btn" role="menuitem" aria-label="Productos">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="m3 7 9-4 9 4-9 4-9-4Z" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M21 7v8l-9 4-9-4V7" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span>Productos</span>
+                        </a>
+                        <i class="underline"></i>
+                    </li>
+                    <li role="none">
+                        <a href="#" class="btn" role="menuitem" aria-label="Perfil">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm7 9a7 7 0 0 0-14 0" stroke="#fff"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <span>Perfil</span>
+                        </a>
+                        <i class="underline"></i>
+                    </li>
+                    <li role="none" class="more">
+                        <button type="button" class="btn" aria-haspopup="true" aria-expanded="false" id="moreBtn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M5 8l7 8 7-8" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span>Más</span>
+                        </button>
+                        <i class="underline"></i>
+                        <div class="drop" role="menu" aria-labelledby="moreBtn">
+                            <a role="menuitem" href="#">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M12 3l8 4-8 4-8-4 8-4Zm8 8-8 4-8-4M12 19l8-4M12 19l-8-4" stroke="#fff"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <span>Sobre nosotros</span>
+                            </a>
+                            <div class="sep"></div>
+                            <a role="menuitem" href="#">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M22 16v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3M7 8l5 5 5-5M12 13V3"
+                                        stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <span>Contacto</span>
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+
+                <button class="hb" id="hb" aria-expanded="false" aria-controls="kit" aria-label="Abrir menú">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 6h18M3 12h18M3 18h18" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span style="color:var(--muted);font-size:13px">Menú</span>
+                </button>
+
+                <div class="user">
+                    <div class="user-pill">
+                        <div class="av">U</div>
+                        <div class="uname">Usuario</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kit" id="kit" role="menu" aria-label="Menú móvil">
+                <a class="row" href="#"><span style="display:flex;align-items:center;gap:10px">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z" stroke="#fff"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>Principal</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </a>
+                <a class="row" href="#"><span style="display:flex;align-items:center;gap:10px">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2v4M6 4l2 3M18 4l-2 3M4 13h16M6 22l2-6h8l2 6" stroke="#fff" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>Servicios</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </a>
+                <a class="row" href="#"><span style="display:flex;align-items:center;gap:10px">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="m3 7 9-4 9 4-9 4-9-4Z" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M21 7v8l-9 4-9-4V7" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>Productos</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </a>
+                <a class="row" href="#"><span style="display:flex;align-items:center;gap:10px">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm7 9a7 7 0 0 0-14 0" stroke="#fff"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>Perfil</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </a>
+                <button class="row" id="kMore" aria-expanded="false"><span
+                        style="display:flex;align-items:center;gap:10px">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 8l7 8 7-8" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>Más</span>
+                    <svg id="kChev" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+                <div class="sub" id="kSub">
+                    <a href="#"><span style="display:flex;align-items:center;gap:10px">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 3l8 4-8 4-8-4 8-4Zm8 8-8 4-8-4M12 19l8-4M12 19l-8-4" stroke="#fff"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>Sobre nosotros</span></a>
+                    <a href="#"><span style="display:flex;align-items:center;gap:10px">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <path d="M22 16v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3M7 8l5 5 5-5M12 13V3" stroke="#fff"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>Contacto</span></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <script>
+        const moreBtn = document.getElementById('moreBtn')
+        const drop = document.querySelector('.drop')
+        const hb = document.getElementById('hb')
+        const kit = document.getElementById('kit')
+        const kMore = document.getElementById('kMore')
+        const kSub = document.getElementById('kSub')
+        const kChev = document.getElementById('kChev')
+        function closeDrop() { drop.style.display = 'none'; moreBtn.setAttribute('aria-expanded', 'false') }
+        function toggleDrop() { const s = getComputedStyle(drop).display === 'none'; drop.style.display = s ? 'block' : 'none'; moreBtn.setAttribute('aria-expanded', s ? 'true' : 'false') }
+        function outside(e) { if (!drop.contains(e.target) && !moreBtn.contains(e.target)) closeDrop() }
+        function esc(e) { if (e.key === 'Escape') { closeDrop(); kit.style.display = 'none'; hb.setAttribute('aria-expanded', 'false'); kSub.style.display = 'none'; kMore.setAttribute('aria-expanded', 'false'); kChev.style.transform = ''; } }
+        moreBtn.addEventListener('click', toggleDrop)
+        document.addEventListener('click', outside)
+        document.addEventListener('keydown', esc)
+        hb.addEventListener('click', () => { const open = getComputedStyle(kit).display === 'none'; kit.style.display = open ? 'block' : 'none'; hb.setAttribute('aria-expanded', open ? 'true' : 'false') })
+        kMore.addEventListener('click', () => { const open = getComputedStyle(kSub).display === 'none'; kSub.style.display = open ? 'block' : 'none'; kMore.setAttribute('aria-expanded', open ? 'true' : 'false'); kChev.style.transform = open ? 'rotate(90deg)' : '' })
+    </script>
+</body>
+
+</html>
